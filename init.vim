@@ -400,7 +400,7 @@ if has('win16') || has('win32')
  	colorscheme embark
 	let g:airline_theme='embark'
 else
-	colorscheme evergarden-winter
+	colorscheme evergarden-spring
 endif
 
 " Enable the :Man command shipped inside Neovim's man filetype plugin.
