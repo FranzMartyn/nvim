@@ -236,9 +236,10 @@ Plug 'ThePrimeagen/vim-be-good'
 " It feels like every other plugin has a dependency on this
 Plug 'nvim-lua/plenary.nvim'
 
-" Don't load these on my laptop:
-" Telescope dependencies
+" Telescope dependency and required for hrsh7th/nvim-cmp
 Plug 'neovim/nvim-lspconfig'
+
+" Telescope dependency
 Plug 'nvim-tree/nvim-web-devicons'
 
 " TLDR: Telescope used to be annoying with treesitter plugged. Now it's kinda ok I think
@@ -263,12 +264,6 @@ endif
 
 Plug 'nvim-telescope/telescope.nvim'
 
-" I saw Primeagen having something like this
-" Completely un-Plugged because:
-" 	- It slows down going from insert -> normal mode drastically.
-" 	- It slows down smear-cursor
-" Plug 'dense-analysis/ale'
-
 " I saw these on images related to neovim and
 " never knew what these are called
 Plug 'vim-airline/vim-airline'
@@ -277,7 +272,6 @@ Plug 'vim-airline/vim-airline'
 Plug 'sphamba/smear-cursor.nvim'
 
 " A better Go experience
-" Only Plug it if it's my Laptop or my PC at home.
 " This will only be enabled on go files
 Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries', 'for': ['go'] }
 
@@ -298,6 +292,18 @@ Plug 'tpope/vim-commentary'
 
 " Tabs
 Plug 'akinsho/bufferline.nvim', {'tag': '*'}
+
+" Completion.
+" Don't load on my laptop and WSL
+" because this actively slows down
+" neovim on my Laptop.
+if has("win16") || has("win32")
+  Plug 'hrsh7th/cmp-nvim-lsp'
+  Plug 'hrsh7th/cmp-buffer'
+  Plug 'hrsh7th/cmp-path'
+  Plug 'hrsh7th/cmp-cmdline'
+  Plug 'hrsh7th/nvim-cmp'
+endif
 
 call plug#end()
 
@@ -400,7 +406,7 @@ if has('win16') || has('win32')
  	colorscheme embark
 	let g:airline_theme='embark'
 else
-	colorscheme evergarden-spring
+	colorscheme evergarden-fall
 endif
 
 " Enable the :Man command shipped inside Neovim's man filetype plugin.
@@ -449,3 +455,10 @@ autocmd FileType go vnoremap K <cmd>GoDoc<cr>
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 lua require('init')
+
+if has("win16") || has("win32")
+	lua require('win')
+else
+	lua require('linux')
+endif
+
