@@ -8,9 +8,8 @@ require('telescope').setup {
 -- akinsho/bufferline.nvim
 require("bufferline").setup{}
 
-
 -- sphamba/smear-cursor.nvim
--- 	 I asked ChatGPT for a "smooth" config, then make it "a little bit faster"
+-- I asked ChatGPT for a "smooth" config, then make it "a little bit faster"
 require('smear_cursor').setup({
   enabled = true,
   stiffness = 0.55,                      -- slightly higher: faster response

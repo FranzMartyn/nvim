@@ -257,16 +257,11 @@ Plug 'nvim-tree/nvim-web-devicons'
 " IMPORTANT: Install the MSVC toolchain through `choco install mingw` and
 " 			 use mingw's gcc instead of cygwin's gcc.
 " 			 I had to learn this the hard way (https://github.com/nvim-treesitter/nvim-treesitter/issues/6894)
-" Unplugged because (somehow) Telescope runs smoother without it 
 if has('unix')
 	Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 endif
 
 Plug 'nvim-telescope/telescope.nvim'
-
-" I saw these on images related to neovim and
-" never knew what these are called
-Plug 'vim-airline/vim-airline'
 
 " I saw this in https://wbg.gg/blog/neovim/#nvim-markdown.webm
 Plug 'sphamba/smear-cursor.nvim'
@@ -275,12 +270,12 @@ Plug 'sphamba/smear-cursor.nvim'
 " This will only be enabled on go files
 Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries', 'for': ['go'] }
 
-" - Other Windows devices: embark
+" - Windows devices: nightfox 
 " - WSL and Laptop (Fedora): everviolet
-" It just feels weird to me for neovim to look the same
+" It just feels weird for neovim to look the same
 " across different systems.
 if has("win16") || has("win32")
-	Plug 'embark-theme/vim'
+	Plug 'EdenEast/nightfox.nvim'
 else
 	Plug 'everviolet/nvim'
 endif
@@ -292,18 +287,6 @@ Plug 'tpope/vim-commentary'
 
 " Tabs
 Plug 'akinsho/bufferline.nvim', {'tag': '*'}
-
-" Completion.
-" Don't load on my laptop and WSL
-" because this actively slows down
-" neovim on my Laptop.
-if has("win16") || has("win32")
-  Plug 'hrsh7th/cmp-nvim-lsp'
-  Plug 'hrsh7th/cmp-buffer'
-  Plug 'hrsh7th/cmp-path'
-  Plug 'hrsh7th/cmp-cmdline'
-  Plug 'hrsh7th/nvim-cmp'
-endif
 
 call plug#end()
 
@@ -395,16 +378,15 @@ noremap <silent> <C-w>- <cmd>horizontal resize -5<CR>
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 " The ö-key on QWERTZ is where : and ; are on QWERTY.
-" I use the spacebar to go into command mode anyway.
+" I use spacebar to go into command mode anyway.
 nnoremap ö <cmd>Telescope find_files<cr>
 nnoremap Ö <cmd>Telescope<cr>
 nnoremap - <cmd>Telescope live_grep<cr>
 
-" Set airline theme differently depending on the OS
+" Set colorschemes differently depending on the OS
 " because I like it that way
 if has('win16') || has('win32')
- 	colorscheme embark
-	let g:airline_theme='embark'
+ 	colorscheme nightfox 
 else
 	colorscheme evergarden-fall
 endif
