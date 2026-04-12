@@ -440,7 +440,5 @@ lua require('init')
 
 if has("win16") || has("win32")
 	lua require('win')
-else
-	lua require('linux')
 endif
 
