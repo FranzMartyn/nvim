@@ -1,13 +1,17 @@
+-- init.lua contains lua configuarations that will apply to all operating systems
 
 -- nvim-telescope/telescope.nvim
+-- Ignore binary files and other files that should not appear in search
 require('telescope').setup {
 	file_ignore_patterns = { "^node_modules/", ".cache", "%.o", "%.a", "%.exe", "%.out", "%.class", "%.dll", "%.pdf", "%.mkv", "%.mp4", "%.zip", "%.otf", "%.ttf" }
 }
 
 -- akinsho/bufferline.nvim
+-- Tabs
 require("bufferline").setup{}
 
 -- sphamba/smear-cursor.nvim
+-- A nice-looking block cursor
 require('smear_cursor').setup({ })
 
 -- Those inline error messages. I thought a plugin was needed for this.
@@ -31,6 +35,6 @@ vim.lsp.config("clangd", {
 })
 vim.lsp.enable("clangd")
 
--- Python LSP for for vim.diagnostic
+-- Python LSP for vim.diagnostic
 vim.lsp.config("pyright", {})
 vim.lsp.enable("pyright")
