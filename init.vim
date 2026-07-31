@@ -17,9 +17,6 @@
 " Linux (Debian- and Red Hat-based):
 " 	- ripgrep
 " 	- xclip
-"
-" Neovim version >=0.12 due to the built-in catppuccin being
-" used
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => General
@@ -237,10 +234,8 @@ Plug 'ThePrimeagen/vim-be-good'
 " It feels like every other plugin has a dependency on this
 Plug 'nvim-lua/plenary.nvim'
 
-" Telescope dependency and required for hrsh7th/nvim-cmp
+" Telescope dependencies
 Plug 'neovim/nvim-lspconfig'
-
-" Telescope dependency
 Plug 'nvim-tree/nvim-web-devicons'
 
 " TLDR: Telescope used to be annoying with treesitter plugged. Now it's kinda ok I think
@@ -253,8 +248,7 @@ Plug 'nvim-tree/nvim-web-devicons'
 " To add to that, Neovim completely freezes when I try to open Telescope on my Laptop
 " Update: Telescope works on my Laptop many months after those crashes occured.
 " 		  But it's still not plugged on my laptop for startuptime and speed
-" Also do `choco install ripgrep` in order for Telescope to ignore .git/*
-" and .gitignore 
+" Also install ripgrep in order for Telescope to ignore .git/* and .gitignore 
 " IMPORTANT: Install the MSVC toolchain through `choco install mingw` and
 " 			 use mingw's gcc instead of cygwin's gcc.
 " 			 I had to learn this the hard way (https://github.com/nvim-treesitter/nvim-treesitter/issues/6894)
@@ -267,12 +261,16 @@ Plug 'nvim-telescope/telescope.nvim'
 " I saw this in https://wbg.gg/blog/neovim/#nvim-markdown.webm
 Plug 'sphamba/smear-cursor.nvim'
 
-" A better Go experience
+" A better Go experience.
 " This will only be enabled on go files
 Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries', 'for': ['go'] }
 
 if has("win16") || has("win32")
 	Plug 'EdenEast/nightfox.nvim'
+else
+	" Even though catppuccin is natively supported on Neovim version >= 0.12
+	" and Vim since v9.1.2111, the colors differ from the original.
+	Plug 'catppuccin/nvim'
 endif
 
 " gcc: Comment out a line
@@ -283,6 +281,7 @@ Plug 'tpope/vim-commentary'
 " Tabs
 Plug 'akinsho/bufferline.nvim', {'tag': '*'}
 
+" Better comments, similiar to the vscode extension
 Plug 'jbgutierrez/vim-better-comments'
 
 call plug#end()
@@ -305,10 +304,11 @@ set undofile
 " right corner when pressed
 set showcmd
 
-" This prevents the terminal's cursor being neovim's 
+" This prevents the terminal's cursor being Neovim's 
 " cursor instead of the one it was meant to be after 
 " exiting neovim.
 " So now neovim uses the terminal's cursor.
+" This happens when using Windows Terminal
 autocmd VimLeave * set guicursor= | call chansend(v:stderr, "\x1b[ q")
 set guicursor=
 
@@ -320,7 +320,7 @@ augroup numbertoggle
 	autocmd BufLeave,FocusLost,InsertEnter,WinLeave 	* if &nu 					| set nornu | endif
 augroup END
 
-" y removes highlighting
+" y removes highlighting after searching
 nnoremap <silent>y :noh<CR>
 
 " Enter the prefix for replacing text when leader + s 
@@ -339,11 +339,11 @@ nnoremap <space> :
 set autochdir
 
 " Use the system clipboard to yank and paste.
-" TLDR: INSTALL `xclip` WHEN ON WSL OR LINUX.
 " -------------------------------------------
-" clipboard=unnamedplus slows down neovim on WSL a lot
+" TLDR: INSTALL `xclip` ON LINUX SYSTEMS.
+" clipboard=unnamedplus slows down neovim on linux systems a lot
 " when something like xclip is not installed.
-" You can't do anything about it, except to install xlip,
+" You can't do anything about it, aside from installing xlip,
 " when  "-clipboard" appears when running `nvim --version`.
 " How can I tell that this is a problem?: https://www.reddit.com/r/neovim/comments/llw7d9/comment/gnsmfix/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
 " Solution: https://www.reddit.com/r/neovim/comments/llw7d9/comment/h1ys5bs/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
@@ -355,7 +355,7 @@ nnoremap ü  ?
 nnoremap ä  /
 
 " I have never and will never use '+' and '-' to move up and down a line.
-" Also '+' is significantly more accessible than '~' on QWERTZ
+" Also '+' is significantly more accessible than '~' on QWERTZ,
 " so change the key for switching cases from '~' to '+'.
 " Also works on non-Latin letters like cyrillic letters too!
 map + ~
@@ -371,7 +371,7 @@ noremap <silent> <C-w>. <cmd>horizontal resize +5<CR>
 noremap <silent> <C-w>- <cmd>horizontal resize -5<CR>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Plugin Specific
+" => Plugin-Specific
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 " The ö-key on QWERTZ is where : and ; are on QWERTY.
@@ -382,11 +382,10 @@ nnoremap - <cmd>Telescope live_grep<cr>
 
 " Set colorschemes differently depending on the OS
 " because I like it that way.
-" And apparently catppuccin is built into neovim >=0.12 right now?
 if has('win16') || has('win32')
  	colorscheme nightfox 
 else
-	colorscheme catppuccin
+	colorscheme catppuccin-macchiato
 endif
 
 " Enable the :Man command shipped inside Neovim's man filetype plugin.
@@ -420,8 +419,6 @@ map tn <cmd>tabnew<cr>
 " 	   80 characters, some 120, so 100 is kind of a middle ground 
 autocmd FileType python set colorcolumn=73,80
 autocmd FileType c++ set colorcolumn=101
-
-
 " Just in case
 autocmd FileType cpp set colorcolumn=101
 
