@@ -3,22 +3,23 @@
 " are from the basic.vim config.
 " Everything after that was added by me.
 " I also removed a lot of things from the basic.vim config, 
-" mostly because this started out as the config I used for 
+" mostly because this started out as the config I used 
 " back when I had to use a Raspberry Pi (around early 2023) 
-" for work, which I used vim on.
+" which I used vim on.
 " If any comment starts with a * then that means I changed
 " something from basic.vim
- 
-" --------------------------------------------------------
-
+"
 " THINGS TO INSTALL BEFORE USING THIS CONFIG:
 " Windows:
-" 	choco install ripgrep
-" 	choco install mingw
+" 	- ripgrep
+" 	- mingw (specifically using chocolatey
 " You might have to include mingw's bin folder to %PATH%
-" Debian-based Linux:
-" 	sudo apt install ripgrep
-" 	sudo apt install xclip
+" Linux (Debian- and Red Hat-based):
+" 	- ripgrep
+" 	- xclip
+"
+" Neovim version >=0.12 due to the built-in catppuccin being
+" used
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => General
@@ -270,14 +271,8 @@ Plug 'sphamba/smear-cursor.nvim'
 " This will only be enabled on go files
 Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries', 'for': ['go'] }
 
-" - Windows devices: nightfox 
-" - WSL and Laptop (Fedora): everviolet
-" It just feels weird for neovim to look the same
-" across different systems.
 if has("win16") || has("win32")
 	Plug 'EdenEast/nightfox.nvim'
-else
-	Plug 'everviolet/nvim'
 endif
 
 " gcc: Comment out a line
@@ -287,6 +282,8 @@ Plug 'tpope/vim-commentary'
 
 " Tabs
 Plug 'akinsho/bufferline.nvim', {'tag': '*'}
+
+Plug 'jbgutierrez/vim-better-comments'
 
 call plug#end()
 
@@ -384,11 +381,12 @@ nnoremap Ö <cmd>Telescope<cr>
 nnoremap - <cmd>Telescope live_grep<cr>
 
 " Set colorschemes differently depending on the OS
-" because I like it that way
+" because I like it that way.
+" And apparently catppuccin is built into neovim >=0.12 right now?
 if has('win16') || has('win32')
  	colorscheme nightfox 
 else
-	colorscheme evergarden-fall
+	colorscheme catppuccin
 endif
 
 " Enable the :Man command shipped inside Neovim's man filetype plugin.
